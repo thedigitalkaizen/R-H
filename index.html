@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<title>A surprise for Rumy</title>
+<meta name="theme-color" content="#FBF4EC" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="petals" aria-hidden="true"></div>
+<div id="testbar" class="testbar" hidden>Test mode · nothing is uploaded</div>
+
+<main class="app">
+
+  <!-- 1. Welcome -->
+  <section class="screen" id="s-welcome">
+    <div class="mono"><span>R</span><i>&amp;</i><span>H</span></div>
+    <p class="eyebrow">29 &amp; 30 December</p>
+    <h1>Something for <em>Rumy</em></h1>
+    <p class="lead">We’re making a surprise for Rumy before the engagement. Answer two short questions on video, about 10 seconds each.</p>
+    <p class="lead small">It takes about two minutes.</p>
+    <div class="secret">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a5 5 0 0 0-5 5v2H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-1V8a5 5 0 0 0-5-5Zm-3 7V8a3 3 0 1 1 6 0v2Z"/></svg>
+      <span>Please keep this a secret from Rumy.</span>
+    </div>
+    <p class="count" id="count" hidden></p>
+    <button class="btn" data-go="s-side">Let’s begin</button>
+  </section>
+
+  <!-- 2. Side -->
+  <section class="screen" id="s-side">
+    <p class="step">Step 1 of 2</p>
+    <h2>Which family are you from?</h2>
+    <div class="sides">
+      <button class="side her" data-side="her">
+        <span class="side-flower" aria-hidden="true"></span>
+        <strong>Rumy’s family</strong>
+        <span class="side-date">Engagement · 29 December</span>
+      </button>
+      <button class="side his" data-side="his">
+        <span class="side-flower" aria-hidden="true"></span>
+        <strong>Hanif’s family</strong>
+        <span class="side-date">Engagement · 30 December</span>
+      </button>
+    </div>
+    <button class="link back" data-go="s-welcome">Back</button>
+  </section>
+
+  <!-- 3. Who -->
+  <section class="screen" id="s-who">
+    <p class="step">Step 2 of 2</p>
+    <h2>Who’s speaking?</h2>
+    <label class="field">
+      <span>Name</span>
+      <input id="name" type="text" maxlength="60" autocomplete="name" placeholder="e.g. Shabana" />
+    </label>
+    <div class="field">
+      <span>Relation to <b class="rel-to">Rumy</b></span>
+      <div class="chips" id="chips"></div>
+      <input id="relOther" type="text" maxlength="40" placeholder="Type the relation" hidden />
+    </div>
+    <p class="hint">Recording on behalf of someone else, like Nani? Put <em>their</em> name here.</p>
+    <button class="btn" id="whoNext" disabled>Next</button>
+    <button class="link back" data-go="s-side">Back</button>
+  </section>
+
+  <!-- 4. Question -->
+  <section class="screen" id="s-prompt">
+    <p class="step" id="qStep">Question 1 of 2</p>
+    <h2 id="qTitle">Your first question</h2>
+    <blockquote class="prompt" id="promptText"></blockquote>
+    <ul class="tips">
+      <li><b>About 10 seconds</b>, it stops by itself at 15.</li>
+      <li>Hold the phone <b>upright</b> and face a window or light.</li>
+      <li>Speak in <b>any language</b> you like.</li>
+    </ul>
+    <button class="btn" id="openCam">Open the camera</button>
+    <label class="link upload">Or upload a short video<input id="file" type="file" accept="video/*" hidden /></label>
+    <button class="link back" id="promptBack">Back</button>
+  </section>
+
+  <!-- 5. Record -->
+  <section class="screen record" id="s-record">
+    <div class="frame">
+      <video id="live" playsinline muted autoplay></video>
+      <video id="review" playsinline controls hidden></video>
+      <div class="frame-q" id="frameQ"></div>
+      <div class="countdown" id="countdown" hidden>3</div>
+      <div class="rec-time" id="recTime" hidden><i></i><span>0:00</span></div>
+      <div class="cam-error" id="camError" hidden>
+        <p>We couldn’t open the camera.</p>
+        <p class="small">Allow camera access, or open this link in Chrome or Safari instead of WhatsApp.</p>
+        <label class="btn ghost">Upload a video instead<input id="file2" type="file" accept="video/*" hidden /></label>
+      </div>
+    </div>
+    <div class="controls" id="ctlRecord">
+      <button class="link" id="camBack">Back</button>
+      <button class="shutter" id="shutter" aria-label="Start recording">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ring-bg" cx="50" cy="50" r="46"/><circle class="ring" id="ring" cx="50" cy="50" r="46"/></svg>
+        <span class="dot"></span>
+      </button>
+      <span class="ctl-spacer"></span>
+    </div>
+    <div class="controls review-ctl" id="ctlReview" hidden>
+      <button class="btn ghost" id="redo">Record again</button>
+      <button class="btn" id="useIt">Use this video</button>
+    </div>
+  </section>
+
+
+  <!-- 7. Sending -->
+  <section class="screen" id="s-send">
+    <div class="sending-flower" aria-hidden="true"></div>
+    <h2>Sending your videos…</h2>
+    <div class="bar"><i id="bar"></i></div>
+    <p class="lead small" id="sendMsg">Please keep this page open.</p>
+    <button class="btn" id="retry" hidden>Try again</button>
+  </section>
+
+  <!-- 8. Done -->
+  <section class="screen" id="s-done">
+    <div class="mono small-mono"><span>R</span><i>&amp;</i><span>H</span></div>
+    <h1>Thank you, <em id="doneName"></em></h1>
+    <p class="lead">Your videos are safe with us. Rumy will see it on the morning of the engagement.</p>
+    <p class="lead small">Remember, not a word to her.</p>
+    <button class="btn" id="another">Record for someone else</button>
+    <button class="btn ghost" id="share">Share this link with family</button>
+  </section>
+
+</main>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
