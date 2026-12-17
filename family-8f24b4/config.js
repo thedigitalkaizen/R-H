@@ -2,7 +2,7 @@
 window.CONFIG = {
   // Paste the Apps Script "Web app" URL here after deploying apps-script/Code.gs.
   // Left empty, the page runs in TEST MODE: nothing is uploaded.
-  endpoint: '',
+  endpoint: 'https://script.google.com/macros/s/AKfycbxdZc-ojmWQ21S5bHkRYib2n_k9iqW-t0P8uy_ql3dcx-GNVn5oitPkHaNyooR9goA-Vg/exec',
   // Must match KEY in apps-script/Code.gs.
   key: 'oLyI9Rov3s9t',
 
